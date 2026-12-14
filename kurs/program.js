@@ -30,7 +30,9 @@
             const text = days.join(" eller ");
             dates[i].textContent = text[0].toUpperCase() + text.slice(1);
         }
-        document.querySelector("#rate").hidden = activeYear !== 2027;
+        const rate = document.querySelector("#rate");
+        rate.textContent = courses.bergen?.offer?.notice || "";
+        rate.hidden = !rate.textContent;
         document.querySelector("#kurssteder").hidden = !season.courses;
         document.querySelector(".terms").hidden = !season.courses;
         closed.hidden = Boolean(season.courses) && enrollmentOpen;
@@ -47,8 +49,10 @@
             card.querySelector(".date strong").textContent = course.dates;
             card.querySelector(".place span").firstChild.textContent = course.hotel;
             card.querySelector(".place small").textContent = course.address;
-            card.querySelector(".fee strong").textContent = money(course.fee + course.packages);
-            card.querySelector(".fee small").textContent = "Kursavgift " + money(course.fee) + " + dagpakker " + money(course.packages);
+            const provisional = course.offer?.provisional;
+            const basis = provisional ? " (sats til og med 30. juni " + activeYear + ")" : "";
+            card.querySelector(".fee strong").textContent = (provisional ? "Foreløpig " : "") + money(course.fee + course.packages);
+            card.querySelector(".fee small").textContent = "Kursavgift " + money(course.fee) + basis + " + dagpakker " + money(course.packages);
             const finished = today > course.start;
             button.hidden = !enrollmentOpen || Boolean(finished);
             card.querySelector(":scope > small").textContent = finished
