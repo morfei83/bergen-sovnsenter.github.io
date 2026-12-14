@@ -63,6 +63,10 @@ h1 { margin: 1.1rem 0 1.3rem; font-size: clamp(2.7rem, 4.6vw, 4.1rem); }
 }
 
 #kurssteder { margin-top: -3.5rem; }
+#kurssteder article { display: flex; flex-direction: column; }
+#kurssteder .action { margin-top: auto; }
+#kurssteder .fee small, #kurssteder #rate { width: 100%; }
+#rate { line-height: 1.5; }
 article {
     background: white;
     padding: clamp(1.5rem, 2.7vw, 2.25rem);
